@@ -1,3 +1,4 @@
+@use "sass:map";
 @use "../../styles/variables" as *;
 @use "../../styles/mixins";
 
@@ -45,7 +46,7 @@
             .workGrid__item__title {
                 @include mixins.line-clamp(2);
 
-                font-size: map-get($font-size-map, "md");
+                font-size: map.get($font-size-map, "md");
                 word-break: auto-phrase;
                 margin: 0;
                 padding: 0;
@@ -55,10 +56,9 @@
             .workGrid__item__client {
                 @include mixins.line-clamp(1);
 
-                font-size: calc(map-get($font-size-map, "md") * .9);
+                font-size: calc(map.get($font-size-map, "md") * .9);
             }
         }
-
 
         img {
             width: 100%;
@@ -103,7 +103,7 @@
             width: 25%;
             height: auto;
             object-fit: contain;
-            border: 1px solid rgba($color-black, .25);;
+            border: 1px solid rgba($color-black, .25);
             box-shadow: 0 .5rem 1rem rgba($color-black, .25);
 
             @include mixins.mq-md() {

@@ -1,8 +1,8 @@
+@use "sass:color";
+@use "sass:map";
 @use "./variables" as *;
 
-@mixin button($mainColor: $color-primary, $secondaryColor: $color-white) {
-    background-color: $mainColor;
-    color: $secondaryColor;
+@mixin button-base {
     border: 1px solid transparent;
     padding: .25rem 1rem;
     border-radius: .25rem;
@@ -10,28 +10,30 @@
     display: inline-block;
     transition: background-color .25s ease-in-out;
     cursor: pointer;
-    font-size: map-get($font-size-map, "md");
+    font-size: map.get($font-size-map, "md");
+}
+
+@mixin button($mainColor: $color-primary, $secondaryColor: $color-white) {
+    @include button-base;
+
+    background-color: $mainColor;
+    color: $secondaryColor;
 
     &:hover {
-        background-color: darken($mainColor, 5);
+        background-color: color.adjust($mainColor, $lightness: -5%);
     }
 }
 
 @mixin button_outline($mainColor: $color-primary) {
+    @include button-base;
+
     background-color: transparent;
     color: $mainColor;
-    border: 1px solid $mainColor;
-    padding: .25rem 1rem;
-    border-radius: .25rem;
-    text-decoration: none;
-    display: inline-block;
-    transition: background-color .25s ease-in-out;
-    cursor: pointer;
-    font-size: map-get($font-size-map, "md");
+    border-color: $mainColor;
 
     &:hover {
         background-color: $mainColor;
-        color: lighten($mainColor, 95);
+        color: color.adjust($mainColor, $lightness: 95%);
     }
 }
 

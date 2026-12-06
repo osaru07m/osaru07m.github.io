@@ -1,3 +1,5 @@
+@use "sass:color";
+@use "sass:map";
 @use "../../styles/variables" as *;
 
 .newsList {
@@ -16,33 +18,31 @@
         align-items: start;
         gap: .5rem;
 
-        &:hover {
-            &::after {
-                width: 100%;
-            }
-        }
-
-        &::before {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            display: block;
-            content: '';
-            width: 100%;
-            height: 1px;
-            background-color: lighten($color-black, 75%);
-        }
-
+        &::before,
         &::after {
             position: absolute;
             bottom: 0;
             left: 0;
             display: block;
             content: '';
-            width: 0px;
             height: 1px;
+        }
+
+        &::before {
+            width: 100%;
+            background-color: color.adjust($color-black, $lightness: 75%);
+        }
+
+        &::after {
+            width: 0;
             background-color: $color-primary;
             transition: width .25s ease-in-out;
+        }
+
+        &:hover {
+            &::after {
+                width: 100%;
+            }
         }
 
         &:not(:last-of-type) {
@@ -50,13 +50,13 @@
         }
 
         &__date {
-            font-weight: map-get($font-weight-map, "bold");
+            font-weight: map.get($font-weight-map, "bold");
             word-break: keep-all;
         }
 
         &__title {
-            font-size: map-get($font-size-map, "md");
-            font-weight: map-get($font-weight-map, "normal");
+            font-size: map.get($font-size-map, "md");
+            font-weight: map.get($font-weight-map, "normal");
             margin: 0;
             padding: 0;
             border: 0;
