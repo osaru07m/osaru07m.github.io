@@ -29,10 +29,10 @@ export default function Home() {
             <main className={styles.home_main}>
                 <section id="hero" className={styles.hero}>
                     <div className={styles.hero__profile}>
-                        <span className={styles.hero__profile__title}>Web Engineer</span>
-                        <h2 className={styles.hero__profile__name}>Osaru</h2>
+                        <span className={styles.hero__profile__title} data-hero>Web Engineer</span>
+                        <h2 className={styles.hero__profile__name} data-hero>Osaru</h2>
                     </div>
-                    <figure className={styles.hero__avatar}>
+                    <figure className={styles.hero__avatar} data-hero>
                         <Image
                             src="/avatar_1.png"
                             alt="おさる"
@@ -44,12 +44,12 @@ export default function Home() {
 
                 <section id="news" className={styles.news}>
                     <div className="container">
-                        <h2>お知らせ</h2>
+                        <h2 data-reveal>お知らせ</h2>
 
                         <NewsList items={NewsData.slice(0, 6)} />
 
                         {NewsData.length > 6 && (
-                            <div className={styles.btn_container}>
+                            <div className={styles.btn_container} data-reveal>
                                 <Link href="/news/" className="btn_primary_outline">もっとみる</Link>
                             </div>
                         )}
@@ -58,12 +58,12 @@ export default function Home() {
 
                 <section id="works" className={styles.works}>
                     <div className="container">
-                        <h2>制作実績</h2>
+                        <h2 data-reveal>制作実績</h2>
 
                         <WorkGrid items={WorkData.slice(0, 6)} />
 
                         {WorkData.length > 6 && (
-                            <div className={styles.btn_container}>
+                            <div className={styles.btn_container} data-reveal>
                                 <Link href="/works/" className="btn_primary_outline">もっとみる</Link>
                             </div>
                         )}
@@ -72,11 +72,11 @@ export default function Home() {
 
                 <section id="posts" className={styles.posts}>
                     <div className="container">
-                        <h2>Zenn</h2>
+                        <h2 data-reveal>Zenn</h2>
 
-                        <p>Web制作や公開環境のセットアップだけでなく、<Link href={Config.links.zenn} target="_blank">Zenn</Link>でテックノウハウを公開しています。<br />ぜひご覧ください。</p>
+                        <p data-reveal>Web制作や公開環境のセットアップだけでなく、<Link href={Config.links.zenn} target="_blank">Zenn</Link>でテックノウハウを公開しています。<br />ぜひご覧ください。</p>
 
-                        <Link href={Config.links.zenn} target="_blank">
+                        <Link href={Config.links.zenn} target="_blank" data-reveal>
                             <Image
                                 src="/zenn_profile.png"
                                 width={1266}

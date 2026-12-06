@@ -9,7 +9,7 @@ type Props = {
 
 export default function WorkList({ items }: Props) {
     return (
-        <ul className={styles.workList}>
+        <ul className={styles.workList} data-reveal-group>
             {items.map((item: Work) => (
                 <li key={item.id}>
                     <Link
