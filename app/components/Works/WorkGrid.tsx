@@ -9,7 +9,7 @@ type Props = {
 
 export default function WorkGrid({items}: Props) {
     return (
-        <ul className={styles.workGrid}>
+        <ul className={styles.workGrid} data-reveal-group>
             {items.map((item: Work) => (
                 <li key={item.id}>
                     <Link

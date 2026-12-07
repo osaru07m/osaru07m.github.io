@@ -3,6 +3,7 @@ import Config from "@/config";
 import { LINE_Seed_JP } from "next/font/google";
 import "./styles/globals.scss";
 import HeaderComponent from "@/app/components/Header/Header";
+import GsapEffects from "@/app/components/Animation/GsapEffects";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import FooterComponent from "./components/Footer/Footer";
 
@@ -38,6 +39,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {children}
         <GoogleAnalytics gaId="G-TPV9H42CE2" />
         <FooterComponent />
+        <GsapEffects />
       </body>
     </html>
   );
